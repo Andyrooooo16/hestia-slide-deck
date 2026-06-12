@@ -1,0 +1,351 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* ─── Tokens ─────────────────────────────────────────────── */
+:root {
+  --c-black:  #050505;
+  --c-dark:   #0e0e0e;
+  --c-char:   #1a1a1a;
+  --c-graph:  #2a2a2a;
+  --c-white:  #f7f4ee;
+  --c-ivory:  #ede8dd;
+  --c-mist:   #c0bdb3;
+  --c-silver: #d8d8d2;
+  --c-gold:   #c8b273;
+  --c-bronze: #b8945a;
+
+  --f-display: 'Syne', system-ui, sans-serif;
+  --f-body:    'Inter', system-ui, sans-serif;
+  --f-mono:    'IBM Plex Mono', ui-monospace, monospace;
+
+  --r-background-color: var(--c-black);
+  --r-main-font: var(--f-body);
+  --r-main-font-size: 28px;
+  --r-main-color: var(--c-ivory);
+  --r-heading-font: var(--f-display);
+  --r-heading-color: var(--c-white);
+  --r-heading-text-transform: none;
+  --r-heading-letter-spacing: -0.02em;
+  --r-heading-text-transform: none;
+  --r-link-color: var(--c-gold);
+  --r-selection-background-color: rgba(200,178,115,0.35);
+}
+
+/* ─── Viewport ─────────────────────────────────────────── */
+.reveal-viewport {
+  background: radial-gradient(ellipse at 50% 10%, #1c1c1c 0%, #0a0a0a 50%, #000 100%);
+}
+
+.reveal,
+.reveal p, .reveal li, .reveal h1, .reveal h2, .reveal h3, .reveal span {
+  color: var(--c-ivory);
+}
+
+/* ─── Reveal section reset ──────────────────────────────── */
+.reveal .slides {
+  text-align: left;
+}
+.reveal .slides section {
+  height: 100%;
+  width: 100%;
+  padding: 0 !important;
+}
+
+/* ─── Slide inner ────────────────────────────────────────── */
+.reveal .slide-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 56px 80px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.reveal .center-slide .slide-inner {
+  align-items: center;
+  text-align: center;
+}
+.reveal .top-slide .slide-inner {
+  justify-content: flex-start;
+}
+.reveal .center-slide h1,
+.reveal .center-slide h2,
+.reveal .center-slide p {
+  text-align: center;
+}
+
+/* ─── Mesh background ────────────────────────────────────── */
+.mesh-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.mesh-bg-svg { width: 100%; height: 100%; }
+
+.mesh-link {
+  fill: none;
+  stroke: rgba(200,178,115,0.10);
+  stroke-width: 1;
+  stroke-dasharray: 6 15;
+  animation: meshFlow 8s linear infinite;
+}
+.mesh-link.bright {
+  stroke: rgba(200,178,115,0.20);
+}
+.mesh-halo  { animation: meshGlow 3.5s ease-in-out infinite; }
+.mesh-ring  { fill: none; stroke: rgba(247,244,238,0.18); stroke-width: 1; animation: meshRing 3.5s ease-in-out infinite; }
+.mesh-dot   { fill: var(--c-white); animation: meshDot 3.5s ease-in-out infinite; }
+
+@keyframes meshFlow { to { stroke-dashoffset: -42; } }
+@keyframes meshGlow { 0%,100%{opacity:0.10}  50%{opacity:0.55} }
+@keyframes meshRing { 0%,100%{opacity:0.15}  50%{opacity:0.70} }
+@keyframes meshDot  { 0%,100%{opacity:0.40}  50%{opacity:1.00} }
+
+/* ─── Entrance animations ────────────────────────────────── */
+.anim {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal .slides section.present .anim   { opacity:1; transform:none; }
+.reveal .slides section:not(.present) .anim { opacity:0; transform:translateY(22px); transition:none; }
+.anim-d1 { transition-delay:0.10s; }
+.anim-d2 { transition-delay:0.20s; }
+.anim-d3 { transition-delay:0.30s; }
+.anim-d4 { transition-delay:0.42s; }
+.anim-d5 { transition-delay:0.54s; }
+
+/* ─── Decorative rule ────────────────────────────────────── */
+.rule {
+  width: 56px; height: 2px;
+  background: linear-gradient(90deg, var(--c-gold), transparent);
+  border: none;
+  margin: 14px 0 24px;
+  flex-shrink: 0;
+}
+.center-slide .rule { margin: 14px auto 24px; }
+
+/* ─── Typography ─────────────────────────────────────────── */
+.reveal h1 {
+  font-family: var(--f-display);
+  font-size: 110px; font-weight: 700;
+  line-height: 1.0; letter-spacing: -0.03em;
+  color: var(--c-white); margin: 0;
+}
+.reveal h2 {
+  font-family: var(--f-display);
+  font-size: 56px; font-weight: 600;
+  line-height: 1.10; letter-spacing: -0.02em;
+  color: var(--c-white); margin: 0 0 8px;
+}
+.reveal p, .reveal li {
+  font-family: var(--f-body);
+  font-size: 26px; line-height: 1.55;
+  color: var(--c-ivory); font-weight: 400;
+}
+.reveal .subtitle {
+  font-family: var(--f-body);
+  font-size: 30px; font-weight: 300;
+  line-height: 1.5; color: var(--c-mist);
+  margin: 16px 0 0; max-width: 760px;
+}
+.reveal .subtitle .gold { color: var(--c-gold); font-weight: 400; }
+.reveal .key-line {
+  font-family: var(--f-display);
+  font-size: 32px; font-weight: 500;
+  color: var(--c-gold); line-height: 1.3; margin-top: 28px;
+}
+.reveal .support-line {
+  font-family: var(--f-body);
+  font-size: 24px; color: var(--c-mist); margin: 0;
+}
+.reveal .arrow { color: var(--c-gold); }
+
+/* ─── Em-dash list ───────────────────────────────────────── */
+.reveal .em-list {
+  list-style: none; margin: 24px 0 0; padding: 0;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.reveal .em-list li {
+  display: flex; align-items: flex-start; gap: 14px;
+  font-size: 24px; line-height: 1.5; color: var(--c-ivory);
+  font-family: var(--f-body); font-weight: 400;
+  text-align: left;
+}
+.reveal .em-list li::before {
+  content: '—'; color: var(--c-gold);
+  flex-shrink: 0; margin-top: 1px;
+}
+
+/* ─── Tech tags ──────────────────────────────────────────── */
+.reveal .tag-row {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px;
+}
+.reveal .tag {
+  font-family: var(--f-mono); font-size: 16px;
+  letter-spacing: 0.10em; padding: 7px 14px;
+  border: 1px solid rgba(200,178,115,0.30);
+  border-radius: 4px; color: var(--c-mist);
+  white-space: nowrap;
+}
+
+/* ─── Terminal window ────────────────────────────────────── */
+.reveal .terminal {
+  background: rgba(6,6,6,0.92);
+  border: 1px solid rgba(216,216,210,0.10);
+  border-radius: 10px; overflow: hidden;
+  flex: 1;
+}
+.reveal .terminal-bar {
+  background: rgba(38,38,38,0.9);
+  padding: 9px 14px;
+  border-bottom: 1px solid rgba(216,216,210,0.08);
+  display: flex; align-items: center; gap: 0;
+}
+.reveal .terminal-dots {
+  display: flex; gap: 5px; margin-right: 10px;
+}
+.reveal .terminal-dots span {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(200,178,115,0.25);
+}
+.reveal .terminal-label {
+  font-family: var(--f-mono); font-size: 13px;
+  letter-spacing: 0.08em; color: var(--c-mist);
+  text-transform: uppercase;
+}
+.reveal .terminal-body {
+  padding: 14px 16px;
+  font-family: var(--f-mono); font-size: 15px;
+  line-height: 1.65; color: var(--c-ivory);
+}
+.reveal .terminal-body .cmd { color: var(--c-white); }
+.reveal .terminal-body .out { color: var(--c-mist); font-size: 14px; }
+.reveal .terminal-body .hi  { color: var(--c-gold); }
+.reveal .terminals-row {
+  display: flex; gap: 14px; margin-top: 24px;
+}
+
+/* ─── Pipeline flow ──────────────────────────────────────── */
+.reveal .pipeline {
+  display: flex; align-items: center; margin-top: 20px; gap: 0;
+  flex-wrap: nowrap;
+}
+.reveal .pipe-step {
+  font-family: var(--f-mono); font-size: 17px;
+  letter-spacing: 0.04em;
+  padding: 9px 16px; border: 1px solid rgba(200,178,115,0.28);
+  border-radius: 5px; color: var(--c-ivory); white-space: nowrap;
+}
+.reveal .pipe-arrow {
+  color: var(--c-gold); font-size: 18px; padding: 0 8px; flex-shrink: 0;
+}
+.reveal .center-label {
+  text-align: center; font-family: var(--f-mono); font-size: 17px;
+  letter-spacing: 0.14em; color: var(--c-mist); margin: 16px 0 0;
+}
+
+/* ─── Info panel ─────────────────────────────────────────── */
+.reveal .info-panel {
+  border: 1px solid rgba(200,178,115,0.22);
+  border-radius: 10px; padding: 22px 24px; margin-bottom: 18px;
+}
+.reveal .panel-label {
+  font-family: var(--f-mono); font-size: 17px;
+  letter-spacing: 0.10em; color: var(--c-gold); margin: 0 0 4px;
+}
+.reveal .panel-sublabel {
+  font-family: var(--f-mono); font-size: 15px;
+  letter-spacing: 0.08em; color: var(--c-mist); margin: 0 0 12px;
+}
+.reveal .panel-desc {
+  font-family: var(--f-body); font-size: 21px;
+  font-weight: 300; line-height: 1.5; color: var(--c-ivory); margin: 0;
+}
+
+/* ─── Layout helpers ─────────────────────────────────────── */
+.reveal .two-col {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 48px; align-items: start; margin-top: 18px;
+}
+.reveal .two-col.left-wide  { grid-template-columns: 11fr 10fr; }
+.reveal .two-col.right-wide { grid-template-columns: 10fr 11fr; }
+.reveal .col { display: flex; flex-direction: column; }
+
+/* ─── Diagram panel ──────────────────────────────────────── */
+.reveal .diag-panel {
+  border: 1px solid rgba(216,216,210,0.10);
+  border-radius: 8px; overflow: hidden; margin-bottom: 12px;
+}
+.reveal .diag-bar {
+  padding: 8px 14px; border-bottom: 1px solid rgba(216,216,210,0.08);
+  font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.08em;
+  color: var(--c-gold);
+}
+.reveal .diag-sub { color: var(--c-mist); }
+.reveal .diag-body { padding: 12px 14px; }
+
+/* ─── Arch column rows (3-col bottom) ────────────────────── */
+.reveal .arch-cols {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0 32px; margin-top: 16px;
+  border-top: 1px solid rgba(216,216,210,0.10);
+  padding-top: 16px;
+}
+.reveal .arch-col-label {
+  font-family: var(--f-mono); font-size: 16px;
+  letter-spacing: 0.12em; color: var(--c-gold); margin: 0 0 8px;
+}
+.reveal .arch-col-text {
+  font-size: 20px; font-weight: 300; color: var(--c-mist); line-height: 1.45; margin: 0;
+}
+
+/* ─── Large closing quote ────────────────────────────────── */
+.reveal .large-quote {
+  font-family: var(--f-display);
+  font-size: 58px; font-weight: 700;
+  line-height: 1.10; letter-spacing: -0.03em; margin: 12px 0;
+}
+.reveal .large-quote .gold { color: var(--c-gold); }
+.reveal .small-head {
+  font-family: var(--f-body); font-size: 26px;
+  font-weight: 300; color: var(--c-mist); margin: 0;
+}
+
+/* ─── SVG helpers ────────────────────────────────────────── */
+.reveal .diagram-svg { width: 100%; }
+.reveal .d-line   { stroke: rgba(216,216,210,0.22); fill: none; stroke-width: 1; }
+.reveal .d-line-g { stroke: rgba(200,178,115,0.40); fill: none; stroke-width: 1; }
+.reveal .d-dash   { stroke: rgba(216,216,210,0.18); fill: none; stroke-width: 1; stroke-dasharray: 4 8; }
+.reveal .d-node   { fill: rgba(200,178,115,0.15); stroke: rgba(247,244,238,0.35); stroke-width: 1; }
+.reveal .d-node-g { fill: rgba(200,178,115,0.45); stroke: var(--c-gold); stroke-width: 1.5; }
+.reveal .d-dot    { fill: var(--c-white); }
+.reveal .d-dot-g  { fill: var(--c-gold); }
+.reveal .d-box    { fill: rgba(26,26,26,0.9); stroke: rgba(200,178,115,0.35); stroke-width: 1; }
+.reveal .d-box-b  { fill: rgba(14,14,14,0.95); stroke: rgba(216,216,210,0.15); stroke-width: 1; }
+.reveal .d-text   { fill: var(--c-mist); font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+.reveal .d-text-w { fill: var(--c-ivory); font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+.reveal .d-text-g { fill: var(--c-gold); font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+.reveal .d-text-it{ fill: var(--c-ivory); font-family: 'Inter', system-ui, sans-serif; font-weight: 300; font-size: 15px; }
+
+/* ─── Custom progress dashes ─────────────────────────────── */
+.slide-progress {
+  position: absolute;
+  bottom: 22px; left: 72px;
+  display: flex; gap: 6px; z-index: 200;
+}
+.progress-dash {
+  width: 22px; height: 2px;
+  background: rgba(200,178,115,0.22);
+  border-radius: 1px;
+  transition: background 0.3s;
+}
+.progress-dash.active { background: var(--c-gold); }
+
+/* ─── Reveal built-ins ────────────────────────────────────── */
+.reveal .progress span { background: transparent; }
+.reveal .progress { height: 0; }
+.reveal .controls { color: rgba(200,178,115,0.40); }
+.reveal a { color: var(--c-gold); }

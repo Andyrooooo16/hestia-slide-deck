@@ -1,0 +1,56 @@
+<section data-transition="fade">
+  <h2 class="anim">Distributed CPU compute can close the gap — the hardware already exists.</h2>
+  <hr class="rule anim anim-d1">
+
+  <div class="two-col">
+    <div class="col">
+      <p class="anim anim-d2" style="font-size:23px;color:var(--c-ivory);line-height:1.6;font-weight:300;">GPU training is fast but expensive. Distributed CPU training across a swarm is slower per node, but the hardware already exists. Through <span style="color:var(--c-gold);font-weight:400;">Population-Based Training</span>, peer-to-peer weight sharing, and automatic hyperparameter search — Talos closes the training quality gap while eliminating the hardware cost barrier entirely.</p>
+      <div class="tag-row anim anim-d3">
+        <span class="tag">PPO</span>
+        <span class="tag">CPU-FIRST</span>
+        <span class="tag">P2P WEIGHT SHARING</span>
+        <span class="tag">AUTO HYPERPARAM SEARCH</span>
+      </div>
+    </div>
+    <div class="col anim anim-d2">
+      <svg class="diagram-svg" viewBox="0 0 440 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="d-line" d="M110 90  Q200 60  290 90"/>
+        <path class="d-line" d="M110 90  Q100 170 130 210"/>
+        <path class="d-line" d="M290 90  Q320 150 310 210"/>
+        <path class="d-line" d="M130 210 Q220 250 310 210"/>
+        <path class="d-line" d="M110 90  Q170 180 220 150"/>
+        <path class="d-line" d="M290 90  Q240 170 220 150"/>
+        <path class="d-line" d="M220 150 Q175 200 130 210"/>
+        <path class="d-line" d="M220 150 Q265 195 310 210"/>
+        <path class="d-line-g" d="M170 65 Q220 40 270 65"/>
+        <g opacity="0.75">
+          <rect x="84" y="72" width="52" height="36" rx="4" class="d-box-b"/>
+          <rect x="86" y="74" width="48" height="30" rx="3" fill="rgba(255,255,255,0.04)"/>
+          <circle cx="110" cy="89" r="3" fill="rgba(200,178,115,0.55)" style="animation:meshDot 3s ease-in-out infinite"/>
+          <rect x="264" y="72" width="52" height="36" rx="4" class="d-box-b"/>
+          <rect x="266" y="74" width="48" height="30" rx="3" fill="rgba(255,255,255,0.04)"/>
+          <circle cx="290" cy="89" r="3" fill="rgba(200,178,115,0.4)" style="animation:meshDot 3s 0.4s ease-in-out infinite"/>
+          <rect x="104" y="192" width="52" height="36" rx="4" class="d-box-b"/>
+          <rect x="106" y="194" width="48" height="30" rx="3" fill="rgba(255,255,255,0.04)"/>
+          <circle cx="130" cy="209" r="3" fill="rgba(200,178,115,0.5)" style="animation:meshDot 3s 0.8s ease-in-out infinite"/>
+          <rect x="284" y="192" width="52" height="36" rx="4" class="d-box-b"/>
+          <rect x="286" y="194" width="48" height="30" rx="3" fill="rgba(255,255,255,0.04)"/>
+          <circle cx="310" cy="209" r="3" fill="rgba(200,178,115,0.5)" style="animation:meshDot 3s 1.2s ease-in-out infinite"/>
+          <rect x="194" y="132" width="52" height="36" rx="4" class="d-box-b" style="stroke:var(--c-gold);stroke-opacity:0.5"/>
+          <rect x="196" y="134" width="48" height="30" rx="3" fill="rgba(200,178,115,0.06)"/>
+          <circle cx="220" cy="149" r="4" fill="var(--c-gold)" style="animation:meshDot 3s 0.6s ease-in-out infinite"/>
+          <rect x="144" y="48" width="52" height="36" rx="4" class="d-box-b"/>
+          <rect x="146" y="50" width="48" height="30" rx="3" fill="rgba(255,255,255,0.04)"/>
+          <circle cx="170" cy="65" r="3" fill="rgba(200,178,115,0.4)" style="animation:meshDot 3s 1.0s ease-in-out infinite"/>
+          <rect x="244" y="48" width="52" height="36" rx="4" class="d-box-b"/>
+          <rect x="246" y="50" width="48" height="30" rx="3" fill="rgba(255,255,255,0.04)"/>
+          <circle cx="270" cy="65" r="3" fill="rgba(200,178,115,0.4)" style="animation:meshDot 3s 1.4s ease-in-out infinite"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <aside class="notes">
+    The core research hypothesis: PPO is not memory-bandwidth-bound like LLMs. A population of CPU agents buying diversity of exploration can match a GPU. Coordinate the swarm well enough through PBT and you eliminate the hardware barrier.
+  </aside>
+</section>

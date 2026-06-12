@@ -1,0 +1,57 @@
+<section class="top-slide" data-transition="fade">
+  <h2 class="anim">Two layers. One binary. No central infrastructure.</h2>
+  <hr class="rule anim anim-d1">
+
+  <svg class="diagram-svg anim anim-d2" viewBox="0 0 1000 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-top:8px">
+    <rect x="380" y="8" width="240" height="58" rx="6" class="d-box"/>
+    <text x="500" y="32" text-anchor="middle" class="d-text-g" font-size="13" letter-spacing="2">TALOS-NODE</text>
+    <text x="500" y="52" text-anchor="middle" class="d-text-it" font-size="13">Rust + Python · one process per machine</text>
+    <line x1="500" y1="66" x2="500" y2="90" class="d-line"/>
+    <line x1="170" y1="90" x2="830" y2="90" class="d-line"/>
+    <line x1="170" y1="90" x2="170" y2="112" class="d-line"/>
+    <line x1="390" y1="90" x2="390" y2="112" class="d-line"/>
+    <line x1="610" y1="90" x2="610" y2="112" class="d-line"/>
+    <line x1="830" y1="90" x2="830" y2="112" class="d-line"/>
+    <rect x="100" y="112" width="140" height="62" rx="6" class="d-box-b"/>
+    <text x="170" y="134" text-anchor="middle" class="d-text" font-size="11">node-01</text>
+    <rect x="114" y="140" width="112" height="24" rx="3" fill="rgba(255,255,255,0.03)"/>
+    <circle cx="170" cy="152" r="4" class="d-node" style="animation:meshRing 3.5s ease-in-out infinite"/>
+    <circle cx="170" cy="152" r="2" class="d-dot"/>
+    <rect x="320" y="112" width="140" height="62" rx="6" class="d-box-b"/>
+    <text x="390" y="134" text-anchor="middle" class="d-text" font-size="11">node-02</text>
+    <rect x="334" y="140" width="112" height="24" rx="3" fill="rgba(255,255,255,0.03)"/>
+    <circle cx="390" cy="152" r="4" class="d-node" style="animation:meshRing 3.5s 0.5s ease-in-out infinite"/>
+    <circle cx="390" cy="152" r="2" class="d-dot"/>
+    <rect x="540" y="112" width="140" height="62" rx="6" class="d-box-b"/>
+    <text x="610" y="134" text-anchor="middle" class="d-text" font-size="11">node-03</text>
+    <rect x="554" y="140" width="112" height="24" rx="3" fill="rgba(255,255,255,0.03)"/>
+    <circle cx="610" cy="152" r="4" class="d-node" style="animation:meshRing 3.5s 1.0s ease-in-out infinite"/>
+    <circle cx="610" cy="152" r="2" class="d-dot"/>
+    <rect x="760" y="112" width="140" height="62" rx="6" class="d-box-b" style="stroke:var(--c-gold);stroke-opacity:0.45"/>
+    <text x="830" y="130" text-anchor="middle" class="d-text-g" font-size="11">node-04</text>
+    <text x="830" y="146" text-anchor="middle" class="d-text-g" font-size="10">LEADER</text>
+    <rect x="774" y="150" width="112" height="18" rx="3" fill="rgba(200,178,115,0.05)"/>
+    <circle cx="830" cy="159" r="4" class="d-node-g" style="animation:meshRing 3.5s 0.8s ease-in-out infinite"/>
+    <circle cx="830" cy="159" r="2" class="d-dot-g"/>
+    <text x="500" y="196" text-anchor="middle" class="d-text" font-size="12" letter-spacing="5">DISCOVER · ELECT · TRAIN</text>
+  </svg>
+
+  <div class="arch-cols anim anim-d3">
+    <div>
+      <p class="arch-col-label">RUST — CONTROL</p>
+      <p class="arch-col-text">iroh HyParView gossip (shuffle interval 3600s). blake3 rendezvous — only the swarm name needed. Leader election: Follower → Candidate → Leader. Heartbeat every 1s, 5s timeout + jitter.</p>
+    </div>
+    <div>
+      <p class="arch-col-label">PYTHON — TRAINING</p>
+      <p class="arch-col-text">N PPO agents per machine (SB3). Log-uniform learning rates across population. PBT coordinator runs in every trainer — only acts when elected leader.</p>
+    </div>
+    <div>
+      <p class="arch-col-label">BRIDGE</p>
+      <p class="arch-col-text">TCP on 127.0.0.1:7777. Line-delimited JSON. Auto-reconnecting with exponential backoff. Fan-out broadcast to multiple Python clients.</p>
+    </div>
+  </div>
+
+  <aside class="notes">
+    The rendezvous node derives its identity from the swarm name via blake3 — zero config for joining nodes, just the same swarm name. The HyParView shuffle interval is 3600s (vs default 60s) to keep connections stable in small 2-5 node swarms. Rust-Python bridge on 127.0.0.1:7777, line-delimited JSON.
+  </aside>
+</section>

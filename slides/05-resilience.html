@@ -1,0 +1,53 @@
+<section class="top-slide" data-transition="fade">
+  <h2 class="anim">Leaderless. Self-healing. Training never stops.</h2>
+  <hr class="rule anim anim-d1">
+
+  <div class="two-col">
+    <div class="col anim anim-d2">
+      <svg class="diagram-svg" viewBox="0 0 400 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="d-line" d="M80 80  Q120 50 200 60"/>
+        <path class="d-line" d="M80 80  Q80 160 100 200"/>
+        <path class="d-line" d="M200 60 Q280 70 320 120"/>
+        <path class="d-line" d="M200 60 Q240 130 260 180"/>
+        <path class="d-line" d="M100 200 Q180 220 260 180"/>
+        <path class="d-line" d="M260 180 Q300 150 320 120"/>
+        <!-- OFFLINE node -->
+        <circle cx="200" cy="60" r="14" class="d-node" opacity="0.35"/>
+        <circle cx="200" cy="60" r="6" fill="rgba(216,216,210,0.15)"/>
+        <line x1="192" y1="52" x2="208" y2="68" stroke="rgba(216,216,210,0.5)" stroke-width="1.5"/>
+        <line x1="208" y1="52" x2="192" y2="68" stroke="rgba(216,216,210,0.5)" stroke-width="1.5"/>
+        <text x="200" y="44" text-anchor="middle" class="d-text" font-size="11">OFFLINE</text>
+        <circle cx="80"  cy="80"  r="8" class="d-node" style="animation:meshRing 3.5s ease-in-out infinite"/>
+        <circle cx="80"  cy="80"  r="3" class="d-dot"/>
+        <circle cx="320" cy="120" r="8" class="d-node" style="animation:meshRing 3.5s 0.6s ease-in-out infinite"/>
+        <circle cx="320" cy="120" r="3" class="d-dot"/>
+        <circle cx="100" cy="200" r="8" class="d-node" style="animation:meshRing 3.5s 1.0s ease-in-out infinite"/>
+        <circle cx="100" cy="200" r="3" class="d-dot"/>
+        <!-- NEW LEADER -->
+        <circle cx="260" cy="180" r="16" fill="rgba(200,178,115,0.2)" stroke="var(--c-gold)" stroke-width="1.5" style="animation:meshRing 3.5s 0.4s ease-in-out infinite"/>
+        <circle cx="260" cy="180" r="7" fill="var(--c-gold)" style="animation:meshDot 3.5s 0.4s ease-in-out infinite"/>
+        <text x="260" y="208" text-anchor="middle" class="d-text-g" font-size="11">NEW LEADER</text>
+        <line x1="40" y1="248" x2="360" y2="248" class="d-line" opacity="0.3"/>
+        <circle cx="80"  cy="248" r="3" class="d-dot"/>
+        <circle cx="200" cy="248" r="3" class="d-dot"/>
+        <circle cx="320" cy="248" r="3" fill="var(--c-gold)"/>
+        <text x="50"  y="265" class="d-text" font-size="10">T+0 SILENT</text>
+        <text x="162" y="265" class="d-text" font-size="10">T+5s LEASE EXPIRES</text>
+        <text x="284" y="265" class="d-text-g" font-size="10">T+5–10s ELECTED</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="em-list">
+        <li class="anim anim-d2"><span style="color:var(--c-white)">Leader failure</span> <span class="arrow">→</span> detected in 5–10s. Any surviving node wins. New leader reads ClickHouse and resumes PBT exactly where it left off.</li>
+        <li class="anim anim-d3"><span style="color:var(--c-white)">Worker drops</span> <span class="arrow">→</span> other workers continue uninterrupted. Leaderboard reflects only active runs. Machine rejoins and receives fresh directives.</li>
+        <li class="anim anim-d3"><span style="color:var(--c-white)">Network partition</span> <span class="arrow">→</span> two leaders may briefly coexist. Resolves safely: lowest node ID wins, directives are idempotent.</li>
+        <li class="anim anim-d4"><span style="color:var(--c-white)">Python crash</span> <span class="arrow">→</span> Rust node keeps running. Bridge replays identity and leadership state when trainer reconnects.</li>
+        <li class="anim anim-d4"><span style="color:var(--c-white)">ClickHouse outage</span> <span class="arrow">→</span> workers train locally; telemetry fails silently. PBT pauses until reachable again.</li>
+      </ul>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Five failure modes, all handled. The key design principle: no single failure stops training. The Rust node is the stable core — even a Python crash doesn't interrupt networking or coordination. ClickHouse is optional for local training.
+  </aside>
+</section>

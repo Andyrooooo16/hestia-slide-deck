@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Talos — Distributed Robot Training</title>
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/reset.css" />
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css" />
+    <link rel="stylesheet" href="styles/talos-theme.css" />
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides" id="slides"></div>
+    </div>
+
+    <script src="node_modules/reveal.js/dist/reveal.js"></script>
+    <script src="node_modules/reveal.js/dist/plugin/notes.js"></script>
+    <script src="scripts/mesh-network.js"></script>
+    <script>
+      const slides = [
+        'slides/00-cover.html',
+        'slides/01-problem.html',
+        'slides/02-insight.html',
+        'slides/03-commands.html',
+        'slides/04-architecture.html',
+        'slides/05-resilience.html',
+        'slides/06-training.html',
+        'slides/07-clickhouse.html',
+        'slides/08-control.html',
+        'slides/09-closing.html',
+      ];
+
+      Promise.all(slides.map(f => fetch(f).then(r => r.text())))
+        .then(fragments => {
+          document.getElementById('slides').innerHTML = fragments.join('\n');
+          wrapSlideContent();
+
+          Reveal.initialize({
+            hash: true,
+            width: 1280,
+            height: 720,
+            margin: 0,
+            minScale: 0.2,
+            maxScale: 2.0,
+            transition: 'fade',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade',
+            center: false,
+            progress: false,
+            plugins: [RevealNotes],
+          }).then(() => {
+            buildProgressBar();
+          });
+        });
+
+      function buildProgressBar() {
+        const total = Reveal.getTotalSlides();
+        const bar = document.createElement('div');
+        bar.className = 'slide-progress';
+        for (let i = 0; i < total; i++) {
+          const d = document.createElement('span');
+          d.className = 'progress-dash';
+          bar.appendChild(d);
+        }
+        document.querySelector('.reveal').appendChild(bar);
+        updateProgressBar();
+
+        Reveal.on('slidechanged', updateProgressBar);
+      }
+
+      function updateProgressBar() {
+        const idx = Reveal.getState().indexh;
+        document.querySelectorAll('.progress-dash').forEach((d, i) => {
+          d.classList.toggle('active', i <= idx);
+        });
+      }
+    </script>
+  </body>
+</html>

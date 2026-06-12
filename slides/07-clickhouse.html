@@ -1,0 +1,56 @@
+<section class="top-slide" data-transition="fade">
+  <h2 class="anim">ClickHouse is the swarm's shared brain.</h2>
+  <hr class="rule anim anim-d1">
+
+  <div class="two-col left-wide" style="margin-top:14px">
+    <div class="col">
+      <div class="info-panel anim anim-d2">
+        <p class="panel-label">DATA PLANE</p>
+        <p class="panel-sublabel">PYTHON · CLICKHOUSE · clickhouse-connect[async]</p>
+        <p class="panel-desc">Every node writes telemetry directly — bypassing the leader, no data bottleneck. When a coordinator dies, its successor reads ClickHouse and resumes PBT exactly where it left off. No replicated log, no state transfer.</p>
+      </div>
+      <ul class="em-list">
+        <li class="anim anim-d3"><span class="tag" style="font-size:13px;padding:3px 8px;margin-right:6px">steps</span> per-rollout: run_id, node_id, mean_reward, learning_rate, entropy, global_step</li>
+        <li class="anim anim-d3"><span class="tag" style="font-size:13px;padding:3px 8px;margin-right:6px">episodes</span> per-episode: total reward, episode length</li>
+        <li class="anim anim-d3"><span class="tag" style="font-size:13px;padding:3px 8px;margin-right:6px">directives</span> PBT audit log: action, params, target, term</li>
+        <li class="anim anim-d4"><span class="tag" style="font-size:13px;padding:3px 8px;margin-right:6px">leaderboard</span> materialized view — best reward per node, live</li>
+      </ul>
+    </div>
+    <div class="col anim anim-d2">
+      <svg class="diagram-svg" viewBox="0 0 560 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="194" y="124" width="112" height="72" rx="6" class="d-box"/>
+        <text x="250" y="150" text-anchor="middle" class="d-text-g" font-size="13" letter-spacing="2">CLICKHOUSE</text>
+        <text x="250" y="170" text-anchor="middle" class="d-text-it" font-size="13">shared brain</text>
+        <!-- Left -->
+        <path d="M40 50 Q130 86 194 142" class="d-dash"/>
+        <circle cx="40" cy="50" r="5" class="d-node" style="animation:meshRing 3.5s ease-in-out infinite"/>
+        <text x="6" y="46" class="d-text" font-size="12">steps</text>
+        <path d="M28 134 Q120 142 194 152" class="d-dash"/>
+        <circle cx="28" cy="134" r="5" class="d-node" style="animation:meshRing 3.5s 0.5s ease-in-out infinite"/>
+        <text x="6" y="130" class="d-text" font-size="12">episodes</text>
+        <path d="M40 218 Q125 206 194 162" class="d-dash"/>
+        <circle cx="40" cy="218" r="5" class="d-node" style="animation:meshRing 3.5s 1.0s ease-in-out infinite"/>
+        <text x="6" y="214" class="d-text" font-size="12">elections</text>
+        <!-- Right -->
+        <path d="M306 142 Q370 108 420 74" class="d-dash"/>
+        <circle cx="424" cy="72" r="5" class="d-node" style="animation:meshRing 3.5s 0.3s ease-in-out infinite"/>
+        <text x="432" y="68" class="d-text" font-size="12">directives</text>
+        <path d="M306 156 Q386 150 428 144" class="d-dash"/>
+        <circle cx="432" cy="142" r="5" class="d-node-g" style="animation:meshRing 3.5s 0.8s ease-in-out infinite"/>
+        <circle cx="432" cy="142" r="2.5" class="d-dot-g"/>
+        <text x="440" y="138" class="d-text-g" font-size="12">leaderboard</text>
+        <path d="M306 166 Q368 196 418 222" class="d-dash"/>
+        <circle cx="422" cy="224" r="5" class="d-node" style="animation:meshRing 3.5s 1.3s ease-in-out infinite"/>
+        <text x="430" y="220" class="d-text" font-size="12">reward_velocity</text>
+        <!-- Bottom -->
+        <path d="M250 196 Q250 252 250 276" class="d-dash"/>
+        <circle cx="250" cy="280" r="5" class="d-node" style="animation:meshRing 3.5s 0.6s ease-in-out infinite"/>
+        <text x="196" y="298" class="d-text" font-size="12">checkpoint_meta</text>
+      </svg>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Five tables. ClickHouse is optional: without it nodes train independently and the dashboard still works, but cross-node PBT is disabled. reward_velocity is a materialized view tracking improvement rate per minute — used as a momentum signal alongside raw reward.
+  </aside>
+</section>

@@ -1,0 +1,48 @@
+<section data-transition="fade">
+  <h2 class="anim">Robotics RL is resource-intensive and demands advanced hardware.</h2>
+  <hr class="rule anim anim-d1">
+
+  <div class="two-col left-wide">
+    <div class="col">
+      <ul class="em-list">
+        <li class="anim anim-d2">Cloud GPU instances, on-prem servers, and the infrastructure to manage them require budget that academic labs and early-stage research groups frequently don't have.</li>
+        <li class="anim anim-d3">Funding is the primary limiting factor in academic robotics research — not ideas or effort.</li>
+        <li class="anim anim-d4">The question Talos is built to answer: can a swarm of existing devices — laptops, workstations, whatever is on the network — collectively match a dedicated GPU setup?</li>
+      </ul>
+    </div>
+    <div class="col anim anim-d2">
+      <svg class="diagram-svg" viewBox="0 0 440 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- GPU Cluster (locked) -->
+        <rect x="30" y="20" width="170" height="170" rx="6" class="d-box-b" stroke-dasharray="4 4"/>
+        <text x="115" y="46" text-anchor="middle" class="d-text-g" font-size="12">CLOUD GPU CLUSTER</text>
+        <rect x="50" y="58" width="130" height="26" rx="4" class="d-box-b"/>
+        <rect x="50" y="90" width="130" height="26" rx="4" class="d-box-b"/>
+        <rect x="50" y="122" width="130" height="26" rx="4" class="d-box-b"/>
+        <text x="78" y="75" class="d-text-w" font-size="11">●●●</text><text x="122" y="75" class="d-text" font-size="11">$$$</text>
+        <text x="78" y="107" class="d-text-w" font-size="11">●●●</text><text x="122" y="107" class="d-text" font-size="11">$$$</text>
+        <text x="78" y="139" class="d-text-w" font-size="11">●●●</text><text x="122" y="139" class="d-text" font-size="11">$$$</text>
+        <!-- Lock -->
+        <rect x="93" y="158" width="44" height="30" rx="5" fill="rgba(200,178,115,0.12)" stroke="rgba(200,178,115,0.35)" stroke-width="1"/>
+        <path d="M107 158 Q107 147 115 147 Q123 147 123 158" stroke="rgba(200,178,115,0.45)" stroke-width="1.5" fill="none"/>
+        <circle cx="115" cy="170" r="3" fill="rgba(200,178,115,0.55)"/>
+        <!-- Your machines -->
+        <text x="320" y="46" text-anchor="middle" class="d-text" font-size="12">YOUR MACHINES</text>
+        <g opacity="0.55">
+          <rect x="258" y="58" width="48" height="36" rx="4" class="d-box-b"/>
+          <rect x="260" y="60" width="44" height="28" rx="3" fill="rgba(255,255,255,0.03)"/>
+          <rect x="314" y="80" width="48" height="36" rx="4" class="d-box-b"/>
+          <rect x="316" y="82" width="44" height="28" rx="3" fill="rgba(255,255,255,0.03)"/>
+          <rect x="258" y="110" width="48" height="36" rx="4" class="d-box-b"/>
+          <rect x="260" y="112" width="44" height="28" rx="3" fill="rgba(255,255,255,0.03)"/>
+          <rect x="314" y="132" width="48" height="36" rx="4" class="d-box-b"/>
+          <rect x="316" y="134" width="44" height="28" rx="3" fill="rgba(255,255,255,0.03)"/>
+        </g>
+        <text x="320" y="195" text-anchor="middle" class="d-text-g" font-size="11">untapped compute</text>
+      </svg>
+    </div>
+  </div>
+
+  <aside class="notes">
+    GPU-accelerated training is fast — no dispute. The caveat is cost. Cloud instances, on-prem clusters, and infra teams require budget academic labs don't have. Funding is the primary limiting factor, not ideas.
+  </aside>
+</section>

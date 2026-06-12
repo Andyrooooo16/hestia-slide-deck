@@ -1,0 +1,64 @@
+<section class="top-slide" data-transition="fade">
+  <h2 class="anim">One command per machine. The swarm forms itself.</h2>
+  <hr class="rule anim anim-d1">
+
+  <div class="terminals-row anim anim-d2">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dots"><span></span><span></span><span></span></div>
+        <span class="terminal-label">MACHINE 1 — HOST</span>
+      </div>
+      <div class="terminal-body">
+        <div class="cmd">$ ./talos host</div>
+        <div class="out">• building talos-node (Rust)...</div>
+        <div class="out">• rendezvous anchor <span class="hi">ready</span></div>
+        <div class="out">• trainer started  POP=<span class="hi">4</span></div>
+        <div class="out">• swarm: <span class="hi">talos</span>  waiting for peers</div>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dots"><span></span><span></span><span></span></div>
+        <span class="terminal-label">MACHINE 2 — JOIN</span>
+      </div>
+      <div class="terminal-body">
+        <div class="cmd">$ SWARM=talos ./talos join</div>
+        <div class="out">• peer talos-node-01 <span class="hi">↑</span></div>
+        <div class="out">• joined swarm <span class="hi">(2 nodes)</span></div>
+        <div class="out">• mean reward <span class="hi">87.4</span>  rank 2/8</div>
+        <div class="out">• directive: set_lr <span class="hi">→ applied</span></div>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dots"><span></span><span></span><span></span></div>
+        <span class="terminal-label">ANY MACHINE — VIEW</span>
+      </div>
+      <div class="terminal-body">
+        <div class="cmd">$ ./talos view</div>
+        <div class="out">• watching <span class="hi">latest.zip</span></div>
+        <div class="out">• hot-reload on improvement</div>
+        <div class="out">• episode reward: <span class="hi">312.4</span></div>
+        <div class="out">• rendering live in GUI</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="center-label anim anim-d3">PEER DISCOVERY · LEADER ELECTION · POPULATION-BASED TRAINING</p>
+
+  <div class="pipeline anim anim-d4">
+    <span class="pipe-step">./talos host</span>
+    <span class="pipe-arrow">›</span>
+    <span class="pipe-step">SWARM=talos ./talos join</span>
+    <span class="pipe-arrow">›</span>
+    <span class="pipe-step">Swarm forms</span>
+    <span class="pipe-arrow">›</span>
+    <span class="pipe-step">PBT runs</span>
+    <span class="pipe-arrow">›</span>
+    <span class="pipe-step">./talos view</span>
+  </div>
+
+  <aside class="notes">
+    ./talos host: builds Rust binary + Python venv on first run, starts the rendezvous anchor, launches trainer. ./talos join: same without rendezvous flag. SWARM env var must match across all machines. ./talos solo runs everything locally for demos. ./talos doctor checks prerequisites.
+  </aside>
+</section>
